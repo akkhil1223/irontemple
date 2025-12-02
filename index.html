@@ -1,0 +1,102 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>IRON TEMPLE Reports</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand" href="{{ url_for('index') }}">IRON TEMPLE</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('membership') }}">Membership</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('revenue') }}">Revenue</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('plans') }}">Plans</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('add_member') }}">Add Member</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('branches') }}">Branches</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container my-5">
+      <div class="row g-4">
+        <!-- Existing Reports -->
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-people-fill"></i> Membership by Type</h5>
+              <p class="card-text">View all membership counts by type.</p>
+              <a href="{{ url_for('membership') }}" class="btn btn-primary">View Report</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-cash-stack"></i> Monthly Revenue</h5>
+              <p class="card-text">Track monthly payments and revenue trends.</p>
+              <a href="{{ url_for('revenue') }}" class="btn btn-success">View Report</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-list-task"></i> Plan Engagement</h5>
+              <p class="card-text">See which workout plans are most popular.</p>
+              <a href="{{ url_for('plans') }}" class="btn btn-warning">View Report</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- New Reports -->
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-building"></i> Active Members by Branch</h5>
+              <p class="card-text">Check how many members are active in each branch.</p>
+              <a href="{{ url_for('active_members') }}" class="btn btn-info">View Report</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-hourglass-split"></i> Members Expiring Soon</h5>
+              <p class="card-text">Find memberships that are about to expire.</p>
+              <a href="{{ url_for('expiring_members') }}" class="btn btn-danger">View Report</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-credit-card-2-front"></i> Payment Methods Breakdown</h5>
+              <p class="card-text">See distribution of payment methods used by members.</p>
+              <a href="{{ url_for('payment_methods') }}" class="btn btn-secondary">View Report</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <a class="btn btn-dark" href="{{ url_for('regenerate_all') }}">
+          <i class="bi bi-arrow-clockwise"></i> Regenerate All Outputs
+        </a>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

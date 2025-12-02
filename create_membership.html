@@ -1,0 +1,67 @@
+<!doctype html>
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Create Membership</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-4">
+<div class="container">
+  <a href="{{ url_for('index') }}">&larr; Back</a>
+  <h1>Create Membership</h1>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %} <div class="alert alert-{{ category }} mt-2">{{ message }}</div>
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+  <form method="POST" class="mt-4">
+    <div class="mb-3">
+      <label class="form-label">Member</label>
+      <select name="memberID" class="form-select" required>
+        {% for _, row in member_df.iterrows() %}
+          <option value="{{ row['memberID'] }}">{{ row['name'] }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+```
+<div class="mb-3">
+  <label class="form-label">Membership Type</label>
+  <select name="membershipType" class="form-select" required>
+    {% for _, row in membership_type_df.iterrows() %}
+      <option value="{{ row['membershipType'] }}">{{ row['membershipType'] }}</option>
+    {% endfor %}
+  </select>
+  
+</div>
+
+<div class="mb-3">
+  <label class="form-label">Branch</label>
+  <select name="branchID" class="form-select" required>
+    {% for _, row in branch_df.iterrows() %}
+      <option value="{{ row['branchID'] }}">{{ row['branchName'] }}</option>
+    {% endfor %}
+  </select>
+</div>
+
+<div class="mb-3">
+  <label class="form-label">Start Date</label>
+  <input type="date" name="startDate" class="form-control" required>
+</div>
+
+<div class="mb-3">
+  <label class="form-label">End Date</label>
+  <input type="date" name="endDate" class="form-control" required>
+</div>
+
+<button type="submit" class="btn btn-primary">Create Membership</button>
+```
+
+  </form>
+</div>
+</body>
+</html>
